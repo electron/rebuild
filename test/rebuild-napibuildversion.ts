@@ -28,8 +28,6 @@ describe(
 
     beforeAll(async () => {
       await resetTestModule(testModulePath, true, 'napi-build-version');
-      // Forcing `msvs_version` needed in order for `arm64` `win32` binary to be built
-      process.env.GYP_MSVS_VERSION = process.env.GYP_MSVS_VERSION ?? '2019';
     });
     afterAll(() => cleanupTestModule(testModulePath));
 
