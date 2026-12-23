@@ -23,8 +23,6 @@ jobs:
           - ubuntu-latest
           - windows-latest
     runs-on: "${{ matrix.os }}"
-    env:
-      GYP_MSVS_VERSION: '2022'
     steps:
       - run: git config --global core.autocrlf input
       - name: Enable Long Paths (Windows)
