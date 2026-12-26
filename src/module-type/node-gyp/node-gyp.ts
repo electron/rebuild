@@ -18,7 +18,7 @@ export class NodeGyp extends NativeModule {
       ...prefixedArgs,
       `--runtime=electron`,
       `--target=${this.rebuilder.electronVersion}`,
-      `--arch=${this.rebuilder.arch}`,
+      `--arch=${this.rebuilder.arch === 'armv7l' ? 'arm' : this.rebuilder.arch}`,
       `--dist-url=${this.rebuilder.headerURL}`,
       '--build-from-source',
     ];
