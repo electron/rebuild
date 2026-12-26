@@ -58,6 +58,21 @@ describe('node-gyp', () => {
       });
     });
 
+    it.each([
+      ['armv7l', 'arm'],
+      ['arm64', 'arm64'],
+      ['x64', 'x64'],
+    ])('passes %s to node-gyp as %s', async (arch, expected) => {
+      const rebuilder = new Rebuilder({
+        buildPath: testModulePath,
+        electronVersion: '30.1.0',
+        lifecycle: new EventEmitter(),
+        arch,
+      });
+      const args = await new NodeGyp(rebuilder, testModulePath).buildArgs([]);
+      expect(args.filter((arg) => arg.startsWith('--arch='))).toEqual([`--arch=${expected}`]);
+    });
+
     describe('jobs', () => {
       it('adds --jobs when jobs is set', async () => {
         const rebuilder = new Rebuilder({
